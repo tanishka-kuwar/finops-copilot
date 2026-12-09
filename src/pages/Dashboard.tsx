@@ -18,6 +18,8 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
+import { useNavigate } from "react-router-dom";
+
 // Dashboard statistics (temporary dummy data)
 const stats = [
   {
@@ -96,6 +98,7 @@ const paymentData = [
 ];
 
 function Dashboard() {
+  const navigate = useNavigate();
   return (
     <div className="dashboard">
 
@@ -106,9 +109,12 @@ function Dashboard() {
           <p>Monitor your accounts payable operations.</p>
         </div>
 
-        <button className="primary-btn">
-          + Upload Invoice
-        </button>
+        <button
+  className="primary-btn"
+  onClick={() => navigate("/upload")}
+>
+  + Upload Invoice
+</button>
       </div>
 
       {/* Statistics Cards */}
@@ -140,40 +146,40 @@ function Dashboard() {
       </div>
 
       {/* Payment Analytics */}
-<div className="content-card analytics-card">
-  <div className="card-heading">
-    <div>
-      <h3>Payment Analytics</h3>
-      <p>Monthly payment overview</p>
-    </div>
-    <span className="chart-label">Last 6 Months</span>
-  </div>
+      <div className="content-card analytics-card">
+        <div className="card-heading">
+          <div>
+            <h3>Payment Analytics</h3>
+            <p>Monthly payment overview</p>
+          </div>
+          <span className="chart-label">Last 6 Months</span>
+        </div>
 
-  <ResponsiveContainer width="100%" height={280}>
-    <BarChart data={paymentData}>
-      <CartesianGrid strokeDasharray="3 3" vertical={false} />
+        <ResponsiveContainer width="100%" height={280}>
+          <BarChart data={paymentData}>
+            <CartesianGrid strokeDasharray="3 3" vertical={false} />
 
-      <XAxis dataKey="month" />
+            <XAxis dataKey="month" />
 
-      <YAxis
-        tickFormatter={(value) => `₹${value / 1000}k`}
-      />
+            <YAxis
+              tickFormatter={(value) => `₹${value / 1000}k`}
+            />
 
-      <Tooltip
-        formatter={(value) => [
-          `₹${Number(value).toLocaleString("en-IN")}`,
-          "Payments",
-        ]}
-      />
+            <Tooltip
+              formatter={(value) => [
+                `₹${Number(value).toLocaleString("en-IN")}`,
+                "Payments",
+              ]}
+            />
 
-      <Bar
-        dataKey="payments"
-        fill="#2563eb"
-        radius={[6, 6, 0, 0]}
-      />
-    </BarChart>
-  </ResponsiveContainer>
-</div>
+            <Bar
+              dataKey="payments"
+              fill="#2563eb"
+              radius={[6, 6, 0, 0]}
+            />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
 
       {/* Main Dashboard Content */}
       <div className="dashboard-content">
